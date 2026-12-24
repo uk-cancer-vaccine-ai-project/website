@@ -33,6 +33,17 @@ filterButtons.forEach((button) => {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const newsStories = ['#news-rcp', '#news-brics', '#news-robotics'];
+document.querySelectorAll('.news-card').forEach((card, index) => {
+  card.href = newsStories[index] || '#news';
+  card.removeAttribute('target');
+  card.removeAttribute('rel');
+});
+
+const newsStyle = document.createElement('style');
+newsStyle.textContent = `.news-archive{padding:0 0 112px;background:var(--paper)}.news-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:62px;padding:76px 0;border-top:1px solid var(--line);scroll-margin-top:94px}.news-story:first-child{border-top:0}.news-story h2{font-size:clamp(2rem,3.4vw,3.35rem);margin-bottom:27px}.news-story-copy p{margin-top:18px;font-size:1.03rem}.news-story .news-lead{font-size:1.32rem;font-weight:300;line-height:1.42;margin-top:0}.news-story figure{margin:0;align-self:start}.news-story img{display:block;width:100%;max-height:470px;object-fit:cover}.news-story figcaption{background:#fff;padding:14px 16px;font-size:.84rem;color:#5d6982}.news-story blockquote{margin:28px 0;padding:24px 0;border-top:2px solid var(--orange);border-bottom:1px solid var(--line);font-size:1.23rem;font-weight:300;line-height:1.4}.news-story cite{display:block;font-size:.82rem;font-style:normal;margin-top:14px;color:#5d6982}@media(max-width:800px){.news-story{grid-template-columns:1fr;gap:28px;padding:55px 0}.news-story figure{max-width:700px}}`;
+document.head.append(newsStyle);
+
 const featuredProfiles = document.querySelectorAll('.new-profiles .profile-card');
 featuredProfiles.forEach((card) => {
   const name = card.querySelector('h3')?.textContent;
