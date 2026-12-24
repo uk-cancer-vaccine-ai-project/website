@@ -324,3 +324,27 @@ if (teamToolbar && leadershipTab) {
 
 randomiseTeam();
 showTeamIntro('all');
+
+const brandDotsStyle = document.createElement('style');
+brandDotsStyle.textContent = `
+  .brand-mark { width:32px; height:32px; border-radius:0; background:none; position:relative; flex:0 0 32px; }
+  .brand-mark::after { content:""; position:absolute; inset:auto; top:4px; left:4px; width:6px; height:6px; border-radius:50%; background:#071d4b; box-shadow:10px 0 #fa5b1b, 20px 0 #071d4b, 0 10px #071d4b, 10px 10px #071d4b, 20px 10px #fa5b1b, 0 20px #071d4b, 10px 20px #071d4b, 20px 20px #071d4b; }
+  .brand-mark::before { content:""; position:absolute; width:2px; height:32px; right:-8px; top:0; background:#fa5b1b; }
+  .brand { gap:17px; }
+  footer .brand-mark::after { background:#fff; box-shadow:10px 0 #fa5b1b,20px 0 #fff,0 10px #fff,10px 10px #fff,20px 10px #fa5b1b,0 20px #fff,10px 20px #fff,20px 20px #fff; }
+  @media(max-width:520px){ .site-header .brand-mark { width:26px; height:26px; flex-basis:26px; } .site-header .brand-mark::after { transform:scale(.78); transform-origin:top left; } .site-header .brand-mark::before { height:26px; right:-6px; } .brand { gap:13px; } }
+`;
+document.head.append(brandDotsStyle);
+
+const vialSignatureStyle = document.createElement('style');
+vialSignatureStyle.textContent = `
+  .brand-signature { margin:0; background:#071d4b; overflow:hidden; }
+  .brand-signature img { display:block; width:100%; height:clamp(140px,18vw,300px); object-fit:cover; object-position:center; }
+  @media(max-width:520px) { .brand-signature img { height:112px; object-position:58% center; } }
+`;
+document.head.append(vialSignatureStyle);
+
+const brandSignature = document.querySelector('.brand-signature');
+const cancerFocusSection = document.querySelector('.cancer-grid')?.closest('section');
+if (brandSignature && cancerFocusSection) cancerFocusSection.after(brandSignature);
+
