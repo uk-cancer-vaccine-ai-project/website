@@ -348,3 +348,16 @@ const brandSignature = document.querySelector('.brand-signature');
 const cancerFocusSection = document.querySelector('.cancer-grid')?.closest('section');
 if (brandSignature && cancerFocusSection) cancerFocusSection.after(brandSignature);
 
+const roleUpdates = {
+  'Dr Harry Potts': 'Specialist Registrar',
+  'Dr Bethan Storey': 'Specialist Trainee'
+};
+document.querySelectorAll('.person').forEach((card) => {
+  const name = card.querySelector('h3')?.textContent.trim();
+  if (name && roleUpdates[name]) card.querySelector('p').textContent = roleUpdates[name];
+});
+
+document.querySelectorAll('.partner-columns p').forEach((partner) => {
+  if (partner.textContent.trim() === 'National Robotarium') partner.remove();
+});
+
