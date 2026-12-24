@@ -89,7 +89,7 @@ featuredProfiles.forEach((card) => {
 people.forEach((person) => {
   if (person.querySelector('h3')?.textContent === 'Mr Michael Bryan') {
     const role = person.querySelector('p');
-    if (role) role.textContent = 'AI Prediction Lead, DPhil Student';
+    if (role) role.textContent = 'DPhil Student';
   }
   if (person.querySelector('h3')?.textContent === 'Ms Ummi Abdullah') {
     person.querySelector('h3').textContent = 'Dr Ummi Abdullah';
@@ -204,6 +204,24 @@ addTeamMembership('Dr Anthony Hsieh', 'leadership', 'Prove (Autobots) · Leaders
 addTeamMembership('Dr Jedrzej Jaworski', 'leadership', 'Build · Leadership');
 addTeamMembership('Jarryl Ng', 'predict', 'Students & visiting · Predict');
 addTeamMembership('Dr Lennard Lee', 'benefit', 'Programme Leadership · Benefit');
+
+const simplifiedNames = {
+  'Ms Kaylee Poon': 'Kaylee Poon',
+  'Mr Oluwakorede Adedeji': 'Oluwakorede Adedeji',
+  'Mr Nicholas Viegas': 'Nicholas Viegas',
+  'Mr Jacob Lawrence': 'Jacob Lawrence',
+  'Ms Anjum Akhtar': 'Anjum Akhtar',
+  'Mr Julian Shellard': 'Julian Shellard',
+  'Mr Michael Bryan': 'Michael Bryan'
+};
+document.querySelectorAll('.person').forEach((card) => {
+  const heading = card.querySelector('h3');
+  const simplified = simplifiedNames[heading?.textContent];
+  if (!heading || !simplified) return;
+  heading.textContent = simplified;
+  const portrait = card.querySelector('.person-photo');
+  if (portrait) portrait.alt = simplified;
+});
 
 const teamDescriptions = {
   predict: 'Using AI and biological insight to identify the most promising cancer vaccine targets.',
