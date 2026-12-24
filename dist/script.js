@@ -22,9 +22,11 @@ filterButtons.forEach((button) => {
     button.setAttribute('aria-pressed', 'true');
     const filter = button.dataset.filter;
     document.querySelectorAll('.person').forEach((person) => {
-      person.hidden = filter !== 'all' && person.dataset.group !== filter;
+      person.hidden = filter !== 'all' && !person.dataset.group.split(' ').includes(filter);
     });
+    showTeamIntro(filter);
     if (filter === 'all') randomiseTeam();
+    else randomiseTeamGroup(filter);
   });
 });
 
@@ -131,11 +133,73 @@ if (featuredPanel && teamGrid) {
   teamGrid.querySelectorAll('[data-group="leadership"]').forEach((card) => teamGrid.append(card));
 }
 
+const addTeamMembership = (name, group, label) => {
+  const card = [...document.querySelectorAll('.person')].find((person) => person.querySelector('h3')?.textContent === name);
+  if (!card) return;
+  const memberships = new Set(card.dataset.group.split(' '));
+  memberships.add(group);
+  card.dataset.group = [...memberships].join(' ');
+  const groupLabel = card.querySelector('b');
+  if (groupLabel) groupLabel.textContent = label;
+};
+
+addTeamMembership('Dr Gareth Bloomfield', 'leadership', 'Predict · Leadership');
+addTeamMembership('Dr Anthony Hsieh', 'leadership', 'Prove (Autobots) · Leadership');
+addTeamMembership('Dr Jedrzej Jaworski', 'leadership', 'Build · Leadership');
+addTeamMembership('Jarryl Ng', 'predict', 'Students & visiting · Predict');
+addTeamMembership('Dr Lennard Lee', 'benefit', 'Programme Leadership · Benefit');
+
+const teamDescriptions = {
+  predict: 'Using AI and biological insight to identify the most promising cancer vaccine targets.',
+  autobots: 'Combining autonomous science and immunology to generate robust experimental evidence.',
+  build: 'Turning validated scientific evidence into future vaccine design and manufacturing capability.',
+  benefit: 'Keeping patient need, clinical evidence and future impact at the heart of the programme.',
+  operations: 'Providing the coordination, governance and resources that enable the programme to deliver.',
+  leadership: 'Setting the scientific, technical and strategic direction for the programme.',
+  students: 'Developing future scientific talent and bringing new perspectives to the programme.'
+};
+
+const teamTitles = {
+  predict: 'Predict',
+  autobots: 'Prove · Autobots',
+  build: 'Build',
+  benefit: 'Benefit',
+  operations: 'Operations',
+  leadership: 'Leadership',
+  students: 'Students & Visitors'
+};
+
+const teamIntro = document.createElement('div');
+teamIntro.className = 'team-filter-intro';
+teamIntro.setAttribute('aria-live', 'polite');
+const teamIntroTitle = document.createElement('span');
+const teamIntroCopy = document.createElement('p');
+teamIntro.append(teamIntroTitle, teamIntroCopy);
+teamGrid?.before(teamIntro);
+
+function showTeamIntro(filter) {
+  const description = teamDescriptions[filter];
+  teamIntro.hidden = !description;
+  teamIntroTitle.textContent = teamTitles[filter] || '';
+  teamIntroCopy.textContent = description || '';
+}
+
+function shufflePortraitFirst(cards) {
+  const shuffle = (cards) => cards.sort(() => Math.random() - 0.5);
+  const withPortraits = shuffle(cards.filter((card) => card.querySelector('.person-photo')));
+  const withoutPortraits = shuffle(cards.filter((card) => !card.querySelector('.person-photo')));
+  return [...withPortraits, ...withoutPortraits];
+}
+
 function randomiseTeam() {
   if (!teamGrid) return;
-  [...teamGrid.children]
-    .sort(() => Math.random() - 0.5)
-    .forEach((card) => teamGrid.append(card));
+  shufflePortraitFirst([...teamGrid.children]).forEach((card) => teamGrid.append(card));
+}
+
+function randomiseTeamGroup(filter) {
+  if (!teamGrid) return;
+  const matching = [...teamGrid.children].filter((card) => card.dataset.group.split(' ').includes(filter));
+  shufflePortraitFirst(matching).forEach((card) => teamGrid.append(card));
 }
 
 const teamToolbar = document.querySelector('.team-toolbar');
@@ -150,8 +214,10 @@ if (teamToolbar && leadershipTab) {
     teamToolbar.querySelectorAll('.filter-button').forEach((button) => button.setAttribute('aria-pressed', 'false'));
     autobotsTab.setAttribute('aria-pressed', 'true');
     document.querySelectorAll('.person').forEach((person) => {
-      person.hidden = person.dataset.group !== 'autobots';
+      person.hidden = !person.dataset.group.split(' ').includes('autobots');
     });
+    showTeamIntro('autobots');
+    randomiseTeamGroup('autobots');
   });
   teamToolbar.insertBefore(autobotsTab, leadershipTab);
   const buildTab = document.createElement('button');
@@ -163,8 +229,10 @@ if (teamToolbar && leadershipTab) {
     teamToolbar.querySelectorAll('.filter-button').forEach((button) => button.setAttribute('aria-pressed', 'false'));
     buildTab.setAttribute('aria-pressed', 'true');
     document.querySelectorAll('.person').forEach((person) => {
-      person.hidden = person.dataset.group !== 'build';
+      person.hidden = !person.dataset.group.split(' ').includes('build');
     });
+    showTeamIntro('build');
+    randomiseTeamGroup('build');
   });
   teamToolbar.insertBefore(buildTab, leadershipTab);
   teamToolbar.append(leadershipTab);
@@ -177,3 +245,4 @@ if (teamToolbar && leadershipTab) {
 }
 
 randomiseTeam();
+showTeamIntro('all');
