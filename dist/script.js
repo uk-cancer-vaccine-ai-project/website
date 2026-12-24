@@ -45,6 +45,9 @@ people.forEach((person) => {
     const role = person.querySelector('p');
     if (role) role.textContent = 'AI Prediction Lead, DPhil Student';
   }
+  if (person.querySelector('h3')?.textContent === 'Ms Ummi Abdullah') {
+    person.querySelector('h3').textContent = 'Dr Ummi Abdullah';
+  }
 });
 
 const portraits = {
@@ -61,6 +64,7 @@ const portraits = {
   'Mr Jacob Lawrence': 'jacob-lawrence.jpg',
   'Ms Anjum Akhtar': 'anjum-akhtar.jpg',
   'Mr Oluwakorede Adedeji': 'oluwakorede-adedeji.png',
+  'Dr Ummi Abdullah': 'ummi-abdullah.png',
   'Dr Camilo Quevedo': 'camilo-quevedo.jpg',
   'Dr Bethan Storey': 'bethan-storey.jpg',
   'Dr Joe Bae': 'joe-bae.png',
