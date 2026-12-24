@@ -56,9 +56,11 @@ const portraits = {
   'Ms Kaylee Poon': 'kaylee-poon.png',
   'Mr Julian Shellard': 'julian-shellard.jpg',
   'Mr Nicholas Viegas': 'nicholas-viegas.png',
+  'Mercedes Randhahn': 'mercedes-randhahn.png',
   'Valerie Wie': 'valerie-wie.png',
   'Mr Jacob Lawrence': 'jacob-lawrence.jpg',
   'Ms Anjum Akhtar': 'anjum-akhtar.jpg',
+  'Mr Oluwakorede Adedeji': 'oluwakorede-adedeji.png',
   'Dr Camilo Quevedo': 'camilo-quevedo.jpg',
   'Dr Bethan Storey': 'bethan-storey.jpg',
   'Dr Joe Bae': 'joe-bae.png',
@@ -76,6 +78,10 @@ people.forEach((person) => {
   image.loading = 'lazy';
   person.prepend(image);
 });
+
+[...document.querySelectorAll('.person')].find((person) =>
+  person.querySelector('h3')?.textContent === 'Mr Rick Hanley'
+)?.remove();
 
 const setTeamGroup = (name, group, label) => {
   const card = [...people].find((person) => person.querySelector('h3')?.textContent === name);
