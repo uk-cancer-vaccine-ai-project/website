@@ -361,3 +361,60 @@ document.querySelectorAll('.partner-columns p').forEach((partner) => {
   if (partner.textContent.trim() === 'National Robotarium') partner.remove();
 });
 
+const organMarks = [
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 46c-9 0-14-7-12-15 1-5 5-8 10-8-2-7 3-13 10-11 2-6 11-6 13 1 7-2 12 3 10 10 5 2 6 9 2 14-4 6-10 9-17 7-5 4-12 4-16 2Z"/><path d="M23 22c4 1 5 4 5 8m7-15c-3 4-2 8 1 11m9-4c-4 1-6 4-6 8m-14 4c4-1 7 2 7 6"/></svg>',
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M31 15v13c-5-7-15-5-16 6-2 11 6 18 16 18Zm2 0v13c5-7 15-5 16 6 1 11-6 18-16 18Z"/><path d="M32 15v36"/></svg>',
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 18c8-7 22-7 30 0 8 8 8 21 0 29-8 7-22 7-30 0-8-8-8-21 0-29Z"/><circle cx="25" cy="27" r="4"/><circle cx="39" cy="38" r="5"/><circle cx="42" cy="24" r="2.5"/></svg>',
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 18c7-6 17-6 24 0 6 5 7 13 3 20-3 5-3 10 0 14H17c3-4 3-9 0-14-4-7-3-15 3-20Z"/><path d="M32 14v12m-9 10h18m-14 9h10"/></svg>',
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 13c10 1 15 11 11 21-2 6-7 8-8 15-1 7-7 10-14 7-8-3-12-13-9-23 3-11 10-21 20-20Z"/><path d="M29 20c6 5 7 13 5 21m3 7c-4 1-7 0-10-3"/></svg>'
+];
+document.querySelectorAll('.cancer-mark').forEach((mark, index) => {
+  if (organMarks[index]) mark.innerHTML = organMarks[index];
+});
+const organMarkStyle = document.createElement('style');
+organMarkStyle.textContent = `
+  .cancer-mark { width:58px; height:58px; display:grid; place-items:center; border:0; background:radial-gradient(circle at 30% 28%,#fff 0 7%,#ffc62b 8% 16%,#fa5b1b 17% 45%,#071d4b 46% 100%); box-shadow:0 7px 15px rgba(7,29,75,.14); }
+  .cancer-mark svg { width:37px; height:37px; fill:none; stroke:#fff; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(7,29,75,.25)); }
+  .mark-two { background:radial-gradient(circle at 70% 28%,#fff 0 7%,#ffc62b 8% 16%,#fa5b1b 17% 48%,#123c82 49% 100%); }
+  .mark-three { background:radial-gradient(circle at 55% 62%,#fff 0 7%,#ffc62b 8% 16%,#fa5b1b 17% 48%,#071d4b 49% 100%); }
+  .mark-four { background:radial-gradient(circle at 34% 67%,#fff 0 7%,#ffc62b 8% 16%,#fa5b1b 17% 48%,#123c82 49% 100%); }
+  .mark-five { background:radial-gradient(circle at 75% 67%,#fff 0 7%,#ffc62b 8% 16%,#fa5b1b 17% 48%,#071d4b 49% 100%); }
+`;
+document.head.append(organMarkStyle);
+
+const dottedOrgans = [
+  [[31,25],[45,20],[58,26],[26,39],[40,37],[55,39],[34,52],[49,54],[63,49,'accent']],
+  [[36,26],[50,26],[31,38],[55,38],[30,51],[56,51],[42,46],[47,46],[52,57,'accent']],
+  [[33,28],[46,23],[57,30],[27,40],[40,39],[53,42],[34,52],[48,55],[61,48,'accent']],
+  [[36,27],[50,27],[31,39],[55,39],[37,51],[49,51],[43,42],[52,56,'accent']],
+  [[43,22],[55,28],[35,32],[57,40],[32,44],[52,53],[38,56],[27,51],[60,49,'accent']]
+];
+document.querySelectorAll('.cancer-mark').forEach((mark, index) => {
+  const dots = dottedOrgans[index];
+  if (!dots) return;
+  mark.innerHTML = `<span class="organ-dot-field">${dots.map(([x, y, accent]) => `<i class="organ-dot${accent ? ' organ-dot-accent' : ''}" style="--x:${x}%;--y:${y}%"></i>`).join('')}</span>`;
+});
+const dottedOrganStyle = document.createElement('style');
+dottedOrganStyle.textContent = `
+  .cancer-mark { position:relative; overflow:hidden; }
+  .organ-dot-field { position:absolute; inset:0; }
+  .organ-dot { position:absolute; left:var(--x); top:var(--y); width:8px; height:8px; margin:-4px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(7,29,75,.28); }
+  .organ-dot:nth-child(3n) { background:#ffd053; }
+  .organ-dot-accent { width:10px; height:10px; margin:-5px; background:#fa5b1b !important; border:2px solid #fff; }
+`;
+document.head.append(dottedOrganStyle);
+
+document.querySelectorAll('.cancer-mark').forEach((mark, index) => {
+  if (organMarks[index]) mark.innerHTML = organMarks[index];
+});
+const finalOrganMarkStyle = document.createElement('style');
+finalOrganMarkStyle.textContent = `
+  .cancer-mark { background:#071d4b url('assets/brand-wave.png') 18% 45% / 255px auto no-repeat; }
+  .mark-two { background-position:47% 38%; }
+  .mark-three { background-position:75% 42%; }
+  .mark-four { background-position:28% 70%; }
+  .mark-five { background-position:64% 68%; }
+  .cancer-mark svg { display:block; width:39px; height:39px; fill:none; stroke:#fff; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(7,29,75,.28)); }
+`;
+document.head.append(finalOrganMarkStyle);
+
